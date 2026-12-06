@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SECURE PAYLOAD // PAPA_BIRTHDAY.enc</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Fira+Code:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050508;
+      color: #e2e8f0;
+      font-family: 'Fira Code', monospace;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Subtle CRT scanlines for terminal stage */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.35) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Glowing terminal cursor */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Button pulse glow */
+    .cyber-btn {
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 0 10px rgba(16, 185, 129, 0.2);
+      transition: all 0.25s ease;
+    }
+    .cyber-btn:hover, .cyber-btn:active {
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.75), inset 0 0 16px rgba(16, 185, 129, 0.4);
+      transform: scale(1.03);
+    }
+
+    /* Flash transition overlay */
+    #flash-overlay {
+      pointer-events: none;
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom scrollbar for secret message modal */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.4);
+      border-radius: 4px;
+    }
+
+    /* Crisp, high-contrast typography card below the sparkling cake */
+    .birthday-text-card {
+      background: rgba(10, 5, 12, 0.85);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.85),
+        0 0 25px rgba(244, 114, 182, 0.18),
+        inset 0 0 18px rgba(245, 185, 66, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: cardReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .crisp-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 5.4vw, 2.55rem);
+      line-height: 1.2;
+      color: #fff6fa;
+      text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.95),
+        0 0 14px rgba(255, 158, 199, 0.55);
+      letter-spacing: 0.02em;
+    }
+
+    .crisp-subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+      color: #ffd6e7;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .crisp-signature {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+      color: #fde68a;
+      text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.95),
+        0 0 10px rgba(245, 185, 66, 0.35);
+    }
+  </style>
+</head>
+<body class="relative w-full h-full overflow-hidden">
+
+  <!-- Background Matrix Rain Canvas (Stage 1) -->
+  <canvas id="matrix-canvas" class="fixed inset-0 w-full h-full opacity-25 pointer-events-none z-0"></canvas>
+
+  <!-- STAGE 1: CYBERSECURITY TERMINAL -->
+  <div id="terminal-stage" class="relative z-10 w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 scanlines transition-opacity duration-700">
+    <div class="w-full max-w-2xl bg-[#090b10]/90 border border-emerald-500/40 rounded-2xl shadow-[0_0_50px_rgba(16,185,129,0.12)] backdrop-blur-md overflow-hidden">
+      <!-- Terminal Window Header -->
+      <div class="flex items-center justify-between px-4 py-3 bg-[#0e121a] border-b border-emerald-500/20">
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-emerald-400/80 tracking-widest uppercase">
+          root@arwa-sec:~# ssh papa@heart.local
+        </div>
+        <div class="text-[10px] text-emerald-500/60 border border-emerald-500/30 px-2 py-0.5 rounded">
+          TLS 1.3
+        </div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="p-5 sm:p-7 space-y-4 text-xs sm:text-sm leading-relaxed">
+        <div id="terminal-logs" class="space-y-2 min-h-[165px] sm:min-h-[185px] text-emerald-300/90">
+          <!-- Typed lines appear here via JS -->
+        </div>
+
+        <!-- Decryption Progress Section (Hidden until triggered) -->
+        <div id="decrypt-progress-box" class="hidden space-y-2 pt-2 border-t border-emerald-500/20">
+          <div class="flex justify-between text-xs text-amber-300">
+            <span id="decrypt-status-text">BRUTE-FORCING AES-256 KEY...</span>
+            <span id="decrypt-percent">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-emerald-500/30">
+            <div id="decrypt-bar" class="h-full w-0 bg-gradient-to-r from-emerald-500 via-teal-300 to-pink-400 transition-all duration-75"></div>
+          </div>
+          <div id="hex-stream" class="text-[10px] sm:text-xs text-emerald-500/70 truncate font-mono">
+            0x7F 0x4A 0x9C 0x11 0xE8 0x3B 0x00 0xFF...
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <div id="decrypt-cta-container" class="pt-3 flex flex-col items-center justify-center space-y-3 opacity-0 transition-opacity duration-500">
+          <button id="decrypt-btn" class="cyber-btn w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400 text-emerald-300 font-bold tracking-wider text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+            <span>🔓</span>
+            <span>[ DECRYPT PAYLOAD ]</span>
+          </button>
+          <p class="text-[11px] text-slate-400 text-center">
+            Authorized Personnel Only: <span class="text-pink-400 font-semibold">PAPA</span> • Sender: <span class="text-amber-300">Arwa</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASH TRANSITION OVERLAY -->
+  <div id="flash-overlay" class="fixed inset-0 bg-pink-100 opacity-0 z-40"></div>
+
+  <!-- STAGE 2: CRYSTAL PIXEL SPARKLING CAKE SURPRISE -->
+  <div id="celebration-stage" class="fixed inset-0 z-20 hidden flex-col items-center justify-between bg-[#050307] overflow-hidden pb-4 sm:pb-6">
+    
+    <!-- Top Floating Controls -->
+    <div class="relative z-30 w-full flex items-center justify-between px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-auto shrink-0">
+      <button id="replay-btn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 active:bg-white/20 border border-pink-400/35 text-pink-100 text-[11px] sm:text-xs backdrop-blur-md transition flex items-center gap-1.5 cursor-pointer">
+        <span>↺</span>
+        <span>Re-run</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="secret-msg-btn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-600/55 to-rose-500/55 hover:from-pink-600/75 hover:to-rose-500/75 border border-pink-300/60 text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-[0_0_15px_rgba(244,114,182,0.4)] transition flex items-center gap-1.5 cursor-pointer">
+          <span>💌</span>
+          <span style="font-family: 'Cairo', sans-serif;">رسالة سرية لبابا</span>
+        </button>
+
+        <button id="audio-toggle-btn" class="p-2 rounded-full bg-white/10 hover:bg-white/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm backdrop-blur-md transition cursor-pointer" title="Toggle Music">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Top/Center: Sparkling Crystal-Pixel Cake Canvas (Strictly above text card) -->
+    <div class="relative flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden">
+      <canvas id="cake-canvas" class="w-full h-full block"></canvas>
+    </div>
+
+    <!-- Bottom: Crisp, High-Contrast Velvet-Black Glass Card for Birthday Text -->
+    <div class="relative z-30 w-full max-w-lg px-4 shrink-0">
+      <div class="birthday-text-card rounded-2xl px-5 py-4 sm:px-7 sm:py-5 text-center space-y-1.5 sm:space-y-2">
+        <h1 class="crisp-title font-bold">
+          Happy Birthday Papa <span class="inline-block animate-pulse">❤️</span>
+        </h1>
+
+        <p class="crisp-subtitle font-semibold">
+          I love u <span class="text-pink-400 not-italic">❤️</span>
+        </p>
+
+        <div class="flex items-center justify-center gap-3 py-0.5">
+          <span class="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent via-pink-400/70 to-amber-300/70"></span>
+          <span class="text-amber-300 text-xs">✦</span>
+          <span class="h-[1px] w-12 sm:w-16 bg-gradient-to-l from-transparent via-pink-400/70 to-amber-300/70"></span>
+        </div>
+
+        <p class="crisp-signature font-semibold tracking-wide">
+          From your princess, Arwa <span class="inline-block">👑</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECRET MESSAGE MODAL (ARABIC + ENGLISH) -->
+  <div id="secret-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-2xl bg-gradient-to-b from-[#170c14] to-[#0b060a] border border-pink-400/40 p-6 sm:p-7 shadow-[0_0_45px_rgba(244,114,182,0.28)] text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-pink-500/15 border border-pink-400/40 text-2xl mx-auto">
+        👑
+      </div>
+      <div class="text-[11px] tracking-widest uppercase text-emerald-400 font-mono">
+        [ DECRYPTED_MESSAGE.txt • VERIFIED ]
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-pink-200" style="font-family: 'Cairo', sans-serif;">
+        كل عام وأنت بخير يا أغلى أب ❤️
+      </h2>
+      <p class="text-sm sm:text-base text-pink-100/90 leading-relaxed" dir="rtl" style="font-family: 'Cairo', sans-serif;">
+        بابا الغالي، حبيت أعايدك بطريقتي الخاصة وبلمسة من تخصصي في الأمن السيبراني لأنك دائماً الأمان والسند الأول في حياتي. الله يطول بعمرك ويحفظك لي ولا يحرمني من وجودك يا تاج راسي.
+      </p>
+      <div class="pt-1 text-pink-300 font-semibold text-sm">
+        Happy Birthday Papa — I love u so much! 💖<br/>
+        <span class="text-amber-300">From your princess, Arwa 👑</span>
+      </div>
+      <div class="pt-3">
+        <button id="close-modal-btn" class="w-full py-2.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/35 border border-pink-400/50 text-pink-100 font-semibold text-sm transition cursor-pointer">
+          إغلاق الرسالة / Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. WEB AUDIO API SYNTHESIZER (Gentle Music-Box "Happy Birthday" Melody)
+     * ============================================================================
+     */
+    class BirthdayAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.isMuted = false;
+        this.timer = null;
+        this.noteIndex = 0;
+
+        // "Happy Birthday to You" notes (frequency in Hz, duration in ms)
+        this.melody = [
+          { f: 261.63, d: 320 }, { f: 261.63, d: 180 }, { f: 293.66, d: 500 }, { f: 261.63, d: 500 }, { f: 349.23, d: 500 }, { f: 329.63, d: 900 },
+          { f: 261.63, d: 320 }, { f: 261.63, d: 180 }, { f: 293.66, d: 500 }, { f: 261.63, d: 500 }, { f: 392.00, d: 500 }, { f: 349.23, d: 900 },
+          { f: 261.63, d: 320 }, { f: 261.63, d: 180 }, { f: 523.25, d: 500 }, { f: 440.00, d: 500 }, { f: 349.23, d: 500 }, { f: 329.63, d: 500 }, { f: 293.66, d: 900 },
+          { f: 466.16, d: 320 }, { f: 466.16, d: 180 }, { f: 440.00, d: 500 }, { f: 349.23, d: 500 }, { f: 392.00, d: 500 }, { f: 349.23, d: 1100 }
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playBeep(freq = 880, duration = 0.05, type = 'sine', vol = 0.04) {
+        if (this.isMuted) return;
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      playMusicBoxNote(freq, durationMs) {
+        if (this.isMuted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const durSec = durationMs / 1000;
+
+        // Primary bell/music-box harmonic
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now); // Octave shimmer
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec * 1.45);
+
+        const subGain = this.ctx.createGain();
+        subGain.gain.setValueAtTime(0.025, now);
+
+        osc1.connect(gain);
+        osc2.connect(subGain);
+        subGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec * 1.5);
+        osc2.stop(now + durSec * 1.5);
+      }
+
+      startMelody() {
+        this.init();
+        this.stopMelody();
+        this.isPlaying = true;
+        this.noteIndex = 0;
+
+        const step = () => {
+          if (!this.isPlaying) return;
+          const note = this.melody[this.noteIndex];
+          this.playMusicBoxNote(note.f, note.d);
+          this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+          const pauseAfterLoop = this.noteIndex === 0 ? 1200 : 60;
+          this.timer = setTimeout(step, note.d + pauseAfterLoop);
+        };
+        step();
+      }
+
+      stopMelody() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearTimeout(this.timer);
+          this.timer = null;
+        }
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        return this.isMuted;
+      }
+    }
+
+    const audio = new BirthdayAudioEngine();
+
+    /**
+     * ============================================================================
+     * 2. STAGE 1: MATRIX BACKGROUND & CYBER TERMINAL SEQUENCE
+     * ============================================================================
+     */
+    const matrixCanvas = document.getElementById('matrix-canvas');
+    const mCtx = matrixCanvas.getContext('2d');
+    let matrixDrops = [];
+    let matrixAnimId = null;
+
+    function resizeMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      const cols = Math.floor(matrixCanvas.width / 16);
+      matrixDrops = Array(cols).fill(1);
+    }
+
+    function drawMatrix() {
+      mCtx.fillStyle = 'rgba(5, 5, 8, 0.08)';
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.fillStyle = '#10b981';
+      mCtx.font = '14px Fira Code, monospace';
+
+      const chars = '01ABCDEF9832#@$%&*';
+      for (let i = 0; i < matrixDrops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        mCtx.fillText(text, i * 16, matrixDrops[i] * 16);
+        if (matrixDrops[i] * 16 > matrixCanvas.height && Math.random() > 0.975) {
+          matrixDrops[i] = 0;
+        }
+        matrixDrops[i]++;
+      }
+      matrixAnimId = requestAnimationFrame(drawMatrix);
+    }
+
+    resizeMatrix();
+    drawMatrix();
+
+    const terminalLines = [
+      { text: '> Establishing encrypted TLS 1.3 tunnel...', color: 'text-emerald-400' },
+      { text: '> Verifying biometric & family signature: [PAPA_ID_01]', color: 'text-slate-300' },
+      { text: '> Loading RSA-4096 Private Key from Arwa_Vault...', color: 'text-emerald-300' },
+      { text: '> Payload detected: PAPA_BIRTHDAY_SURPRISE.enc (2.4 MB)', color: 'text-amber-300' },
+      { text: '> Status: LOCKED // Awaiting manual decryption trigger...', color: 'text-pink-400 font-semibold' }
+    ];
+
+    const logsContainer = document.getElementById('terminal-logs');
+    const ctaContainer = document.getElementById('decrypt-cta-container');
+    const decryptBtn = document.getElementById('decrypt-btn');
+    const progressBox = document.getElementById('decrypt-progress-box');
+    const progressBar = document.getElementById('decrypt-bar');
+    const percentLabel = document.getElementById('decrypt-percent');
+    const statusText = document.getElementById('decrypt-status-text');
+    const hexStream = document.getElementById('hex-stream');
+
+    let isDecrypting = false;
+
+    async function typeTerminalLogs() {
+      logsContainer.innerHTML = '';
+      ctaContainer.classList.add('opacity-0');
+      ctaContainer.style.pointerEvents = 'none';
+      progressBox.classList.add('hidden');
+      isDecrypting = false;
+
+      for (let i = 0; i < terminalLines.length; i++) {
+        const lineObj = terminalLines[i];
+        const p = document.createElement('p');
+        p.className = lineObj.color;
+        logsContainer.appendChild(p);
+
+        for (let c = 0; c < lineObj.text.length; c++) {
+          p.textContent += lineObj.text[c];
+          if (c % 4 === 0) await new Promise(r => setTimeout(r, 12));
+        }
+        await new Promise(r => setTimeout(r, 160));
+      }
+
+      // Add blinking cursor at end
+      const cursor = document.createElement('span');
+      cursor.className = 'inline-block w-2 h-4 bg-emerald-400 ml-1 cursor-blink align-middle';
+      logsContainer.lastChild.appendChild(cursor);
+
+      ctaContainer.classList.remove('opacity-0');
+      ctaContainer.style.pointerEvents = 'auto';
+    }
+
+    function runDecryptionSequence() {
+      if (isDecrypting) return;
+      isDecrypting = true;
+      audio.init();
+      audio.playBeep(720, 0.08, 'square', 0.05);
+
+      ctaContainer.classList.add('opacity-0');
+      ctaContainer.style.pointerEvents = 'none';
+      progressBox.classList.remove('hidden');
+
+      let progress = 0;
+      const hexChars = '0123456789ABCDEF';
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 6) + 3;
+        if (progress > 100) progress = 100;
+
+        progressBar.style.width = `${progress}%`;
+        percentLabel.textContent = `${progress}%`;
+
+        // Random hex stream scramble
+        let hexLine = '';
+        for (let k = 0; k < 14; k++) {
+          hexLine += '0x' + hexChars[Math.floor(Math.random() * 16)] + hexChars[Math.floor(Math.random() * 16)] + ' ';
+        }
+        hexStream.textContent = hexLine;
+
+        if (progress < 45) {
+          statusText.textContent = 'BYPASSING FIREWALL & DECRYPTING LAYERS...';
+          audio.playBeep(440 + progress * 5, 0.03, 'sine', 0.025);
+        } else if (progress < 85) {
+          statusText.textContent = 'RECONSTRUCTING CRYSTAL PIXEL MATRIX...';
+          audio.playBeep(620 + progress * 6, 0.03, 'sine', 0.03);
+        } else {
+          statusText.textContent = 'ACCESS GRANTED! LAUNCHING SURPRISE...';
+          statusText.className = 'text-emerald-400 font-bold';
+        }
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          audio.playBeep(1046.5, 0.25, 'triangle', 0.08);
+          setTimeout(launchCelebrationStage, 350);
+        }
+      }, 65);
+    }
+
+    decryptBtn.addEventListener('click', runDecryptionSequence);
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !document.getElementById('terminal-stage').classList.contains('hidden')) {
+        runDecryptionSequence();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 3. STAGE 2: SPARKLING CRYSTAL-PIXEL CAKE & TYPOGRAPHY ENGINE
+     * ============================================================================
+     */
+    const terminalStage = document.getElementById('terminal-stage');
+    const celebrationStage = document.getElementById('celebration-stage');
+    const flashOverlay = document.getElementById('flash-overlay');
+    const cakeCanvas = document.getElementById('cake-canvas');
+    const ctx = cakeCanvas.getContext('2d');
+
+    let cakeAnimId = null;
+    let ambientStars = [];
+    let ambientHearts = [];
+    let fireworks = [];
+    let cakePixels = [];
+    let candlePositions = [];
+    let startTime = 0;
+
+    // Color Palette matching the uploaded sparkling rhinestone/pixel artwork
+    const PALETTE = {
+      bg: '#050307',
+      creamLight: '#fff3eb',
+      creamMid: '#f6d5c8',
+      creamShadow: '#d9a49c',
+      pinkLight: '#ff9ec7',
+      pinkMid: '#f45b93',
+      pinkDeep: '#c92a67',
+      burgundy: '#7a163d',
+      goldLight: '#fff1a8',
+      goldMid: '#f5b942',
+      goldDark: '#b87714',
+      ruby: '#ff1f5a'
+    };
+
+    function launchCelebrationStage() {
+      // Bright celebratory flash transition
+      flashOverlay.style.opacity = '0.95';
+      setTimeout(() => {
+        terminalStage.classList.add('hidden');
+        celebrationStage.classList.remove('hidden');
+        celebrationStage.classList.add('flex');
+        if (matrixAnimId) cancelAnimationFrame(matrixAnimId);
+
+        initCelebrationScene();
+        audio.startMelody();
+
+        flashOverlay.style.opacity = '0';
+      }, 180);
+    }
+
+    /**
+     * Builds the rhinestone / crystal-pixel grid representation of the 2-tier cake,
+     * crown, roses, bow, and candles so it looks like luminous diamond/LED cross-stitch art
+     * cleanly framed inside the top canvas area without colliding with the crisp HTML text card.
+     */
+    function buildCrystalArtwork() {
+      cakePixels = [];
+      candlePositions = [];
+
+      // Focused offscreen virtual canvas tightly framing the cake, candles, and crown
+      const offW = 340;
+      const offH = 265;
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = offW;
+      offCanvas.height = offH;
+      const octx = offCanvas.getContext('2d');
+      octx.clearRect(0, 0, offW, offH);
+
+      const cx = offW / 2;
+
+      // Helper to draw a detailed rose
+      function drawRose(rx, ry, radius) {
+        const grad = octx.createRadialGradient(rx - radius * 0.2, ry - radius * 0.2, 2, rx, ry, radius);
+        grad.addColorStop(0, PALETTE.pinkLight);
+        grad.addColorStop(0.55, PALETTE.pinkMid);
+        grad.addColorStop(1, PALETTE.burgundy);
+        octx.fillStyle = grad;
+        octx.beginPath();
+        octx.arc(rx, ry, radius, 0, Math.PI * 2);
+        octx.fill();
+
+        // Spiral petals highlight
+        octx.strokeStyle = PALETTE.creamLight;
+        octx.lineWidth = 1.6;
+        for (let a = 0; a < 3; a++) {
+          octx.beginPath();
+          octx.arc(rx, ry, radius * (0.28 + a * 0.22), a * 1.1, a * 1.1 + Math.PI * 1.35);
+          octx.stroke();
+        }
+      }
+
+      // 1. Golden Cake Platter / Base
+      const platterGrad = octx.createLinearGradient(cx - 125, 225, cx + 125, 245);
+      platterGrad.addColorStop(0, PALETTE.goldDark);
+      platterGrad.addColorStop(0.5, PALETTE.goldLight);
+      platterGrad.addColorStop(1, PALETTE.goldDark);
+      octx.fillStyle = platterGrad;
+      octx.beginPath();
+      octx.ellipse(cx, 234, 126, 20, 0, 0, Math.PI * 2);
+      octx.fill();
+
+      // Pearl rim on platter
+      for (let ang = 0.12; ang < Math.PI - 0.12; ang += 0.13) {
+        const px = cx + Math.cos(ang) * 118;
+        const py = 234 + Math.sin(ang) * 16;
+        octx.fillStyle = PALETTE.creamLight;
+        octx.beginPath();
+        octx.arc(px, py, 3.2, 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      // 2. Bottom Tier Cake Body
+      const tier1Grad = octx.createLinearGradient(cx - 95, 160, cx + 95, 225);
+      tier1Grad.addColorStop(0, PALETTE.creamShadow);
+      tier1Grad.addColorStop(0.35, PALETTE.creamLight);
+      tier1Grad.addColorStop(0.75, PALETTE.creamMid);
+      tier1Grad.addColorStop(1, PALETTE.creamShadow);
+      octx.fillStyle = tier1Grad;
+      octx.beginPath();
+      octx.roundRect(cx - 95, 160, 190, 68, [12, 12, 18, 18]);
+      octx.fill();
+
+      // Bottom tier pink ribbon band
+      octx.fillStyle = PALETTE.pinkDeep;
+      octx.fillRect(cx - 95, 214, 190, 10);
+
+      // Bottom tier pink drip frosting
+      octx.fillStyle = PALETTE.pinkMid;
+      octx.beginPath();
+      octx.moveTo(cx - 95, 160);
+      octx.lineTo(cx + 95, 160);
+      octx.lineTo(cx + 95, 176);
+      const drips1 = [-85, -65, -42, -18, 8, 34, 58, 82];
+      drips1.forEach((dx, idx) => {
+        const dripLen = idx % 2 === 0 ? 18 : 11;
+        octx.quadraticCurveTo(cx + dx + 8, 164, cx + dx, 164 + dripLen);
+        octx.quadraticCurveTo(cx + dx - 8, 164, cx + dx - 14, 168);
+      });
+      octx.closePath();
+      octx.fill();
+
+      // 3. Top Tier Cake Body
+      const tier2Grad = octx.createLinearGradient(cx - 72, 100, cx + 72, 160);
+      tier2Grad.addColorStop(0, PALETTE.creamShadow);
+      tier2Grad.addColorStop(0.4, PALETTE.creamLight);
+      tier2Grad.addColorStop(1, PALETTE.creamShadow);
+      octx.fillStyle = tier2Grad;
+      octx.beginPath();
+      octx.roundRect(cx - 72, 100, 144, 62, [14, 14, 10, 10]);
+      octx.fill();
+
+      // Top tier pink drip frosting
+      octx.fillStyle = PALETTE.pinkMid;
+      octx.beginPath();
+      octx.moveTo(cx - 72, 100);
+      octx.lineTo(cx + 72, 100);
+      octx.lineTo(cx + 72, 116);
+      const drips2 = [-60, -38, -14, 12, 36, 60];
+      drips2.forEach((dx, idx) => {
+        const dripLen = idx % 2 === 0 ? 16 : 10;
+        octx.quadraticCurveTo(cx + dx + 7, 104, cx + dx, 104 + dripLen);
+        octx.quadraticCurveTo(cx + dx - 7, 104, cx + dx - 12, 108);
+      });
+      octx.closePath();
+      octx.fill();
+
+      // Golden pearl swag garlands on both tiers
+      octx.strokeStyle = PALETTE.goldMid;
+      octx.lineWidth = 3;
+      octx.beginPath();
+      octx.arc(cx + 12, 124, 46, 0.25, Math.PI - 0.35);
+      octx.stroke();
+
+      octx.beginPath();
+      octx.arc(cx - 25, 180, 52, 0.35, Math.PI - 0.3);
+      octx.stroke();
+
+      // 4. Six Striped Pink Candles
+      const candleOffsets = [-54, -34, -12, 12, 34, 54];
+      candleOffsets.forEach((ox, i) => {
+        const cw = 7;
+        const ch = i % 2 === 0 ? 28 : 34;
+        const x = cx + ox - cw / 2;
+        const y = 100 - ch;
+
+        octx.fillStyle = PALETTE.pinkLight;
+        octx.fillRect(x, y, cw, ch);
+
+        // Diagonal darker stripes
+        octx.fillStyle = PALETTE.pinkDeep;
+        for (let sy = y + 3; sy < y + ch - 2; sy += 7) {
+          octx.fillRect(x, sy, cw, 3);
+        }
+
+        // Save relative candle tip position for animated flickering flames
+        candlePositions.push({
+          rx: (cx + ox) / offW,
+          ry: (y - 4) / offH
+        });
+      });
+
+      // 5. Golden Royal Crown on Top
+      octx.fillStyle = PALETTE.goldMid;
+      octx.beginPath();
+      octx.moveTo(cx - 34, 100);
+      octx.lineTo(cx - 40, 76);
+      octx.lineTo(cx - 20, 88);
+      octx.lineTo(cx, 68);
+      octx.lineTo(cx + 20, 88);
+      octx.lineTo(cx + 40, 76);
+      octx.lineTo(cx + 34, 100);
+      octx.closePath();
+      octx.fill();
+
+      // Crown jewels
+      octx.fillStyle = PALETTE.ruby;
+      octx.beginPath();
+      octx.arc(cx, 87, 4.5, 0, Math.PI * 2);
+      octx.fill();
+      octx.fillStyle = PALETTE.goldLight;
+      [-40, 0, 40].forEach((jx, idx) => {
+        octx.beginPath();
+        octx.arc(cx + jx, idx === 1 ? 67 : 75, 3, 0, Math.PI * 2);
+        octx.fill();
+      });
+
+      // 6. Roses & Big Pink Satin Bow
+      drawRose(cx - 64, 100, 17);
+      drawRose(cx - 46, 112, 19);
+
+      // Left Ribbon Bow
+      octx.fillStyle = PALETTE.pinkMid;
+      octx.beginPath();
+      octx.ellipse(cx - 74, 146, 24, 14, -0.35, 0, Math.PI * 2);
+      octx.fill();
+      octx.beginPath();
+      octx.ellipse(cx - 32, 146, 24, 14, 0.35, 0, Math.PI * 2);
+      octx.fill();
+      // Ribbon tails
+      octx.beginPath();
+      octx.moveTo(cx - 56, 150);
+      octx.lineTo(cx - 94, 198);
+      octx.lineTo(cx - 78, 200);
+      octx.lineTo(cx - 50, 156);
+      octx.fill();
+
+      octx.beginPath();
+      octx.moveTo(cx - 48, 150);
+      octx.lineTo(cx - 22, 208);
+      octx.lineTo(cx - 38, 208);
+      octx.lineTo(cx - 54, 156);
+      octx.fill();
+
+      // Bow center knot
+      octx.fillStyle = PALETTE.pinkLight;
+      octx.beginPath();
+      octx.arc(cx - 53, 147, 8, 0, Math.PI * 2);
+      octx.fill();
+
+      // Bottom right roses
+      drawRose(cx + 68, 204, 18);
+      drawRose(cx + 92, 194, 15);
+
+      // Sample Cake Pixels into glowing crystal dots
+      const cakeImgData = octx.getImageData(0, 0, offW, offH).data;
+      const step = 3;
+      for (let y = 0; y < offH; y += step) {
+        for (let x = 0; x < offW; x += step) {
+          const idx = (y * offW + x) * 4;
+          const a = cakeImgData[idx + 3];
+          if (a > 90) {
+            const r = cakeImgData[idx];
+            const g = cakeImgData[idx + 1];
+            const b = cakeImgData[idx + 2];
+            cakePixels.push({
+              rx: x / offW,
+              ry: y / offH,
+              color: `rgb(${r},${g},${b})`,
+              phase: Math.random() * Math.PI * 2,
+              sparkleRate: 1.5 + Math.random() * 3.5,
+              scatterX: (Math.random() - 0.5) * 2.0,
+              scatterY: (Math.random() - 0.5) * 2.0
+            });
+          }
+        }
+      }
+    }
+
+    function initAmbientElements() {
+      ambientStars = [];
+      ambientHearts = [];
+      fireworks = [];
+
+      // 4-point twinkling golden & rose stars in the cake area
+      for (let i = 0; i < 30; i++) {
+        ambientStars.push({
+          x: Math.random(),
+          y: Math.random() * 0.92,
+          size: 4 + Math.random() * 10,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.5 + Math.random() * 2.5,
+          isGold: Math.random() > 0.35
+        });
+      }
+
+      // Pixelated pink hearts floating around left & right edges of the cake
+      const heartCoords = [
+        { x: 0.12, y: 0.32, s: 1.05 },
+        { x: 0.19, y: 0.16, s: 0.72 },
+        { x: 0.09, y: 0.65, s: 0.75 },
+        { x: 0.88, y: 0.28, s: 1.0 },
+        { x: 0.81, y: 0.45, s: 0.65 },
+        { x: 0.89, y: 0.68, s: 0.9 }
+      ];
+      heartCoords.forEach((h, idx) => {
+        ambientHearts.push({
+          ...h,
+          phase: idx * 0.9
+        });
+      });
+    }
+
+    function spawnFirework(w, h) {
+      const fx = w * (0.18 + Math.random() * 0.64);
+      const fy = h * (0.12 + Math.random() * 0.35);
+      const colors = [PALETTE.pinkLight, PALETTE.goldLight, PALETTE.pinkMid, '#ffffff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const particles = [];
+      for (let i = 0; i < 26; i++) {
+        const angle = (Math.PI * 2 * i) / 26;
+        const speed = 1.2 + Math.random() * 2.4;
+        particles.push({
+          x: fx,
+          y: fy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+      fireworks.push(particles);
+    }
+
+    function drawFourPointStar(x, y, radius, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+
+      ctx.beginPath();
+      ctx.moveTo(x, y - radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.quadraticCurveTo(x, y, x, y + radius);
+      ctx.quadraticCurveTo(x, y, x - radius, y);
+      ctx.quadraticCurveTo(x, y, x, y - radius);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPixelHeart(cx, cy, scale, time) {
+      // Classic 7x6 pixel-art heart outline made of sparkling pink crystals
+      const matrix = [
+        [0,1,1,0,1,1,0],
+        [1,0,0,1,0,0,1],
+        [1,0,0,0,0,0,1],
+        [0,1,0,0,0,1,0],
+        [0,0,1,0,1,0,0],
+        [0,0,0,1,0,0,0]
+      ];
+      const dotStep = 4.2 * scale;
+      const startX = cx - (7 * dotStep) / 2;
+      const startY = cy - (6 * dotStep) / 2 + Math.sin(time * 2 + cx) * 4;
+
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (matrix[r][c] === 1) {
+            const twinkle = 0.55 + 0.45 * Math.sin(time * 4 + r + c);
+            ctx.fillStyle = twinkle > 0.85 ? '#ffd1e6' : PALETTE.pinkMid;
+            ctx.beginPath();
+            ctx.arc(startX + c * dotStep, startY + r * dotStep, 1.7 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function resizeCakeCanvas() {
+      const container = cakeCanvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cakeCanvas.width = container.clientWidth * dpr;
+      cakeCanvas.height = container.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initCelebrationScene() {
+      resizeCakeCanvas();
+      buildCrystalArtwork();
+      initAmbientElements();
+      startTime = performance.now();
+      if (cakeAnimId) cancelAnimationFrame(cakeAnimId);
+      renderCelebrationLoop();
+    }
+
+    function renderCelebrationLoop(now = performance.now()) {
+      const elapsed = (now - startTime) / 1000;
+      const w = cakeCanvas.parentElement.clientWidth;
+      const h = cakeCanvas.parentElement.clientHeight;
+
+      // Deep velvet dark background with subtle radial warmth behind the cake
+      const bgGrad = ctx.createRadialGradient(w / 2, h * 0.52, 15, w / 2, h * 0.52, Math.max(w, h) * 0.65);
+      bgGrad.addColorStop(0, '#190a16');
+      bgGrad.addColorStop(0.55, '#090409');
+      bgGrad.addColorStop(1, '#040206');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Convergence animation progress (0 -> 1 over first 1.1s)
+      const assembleProgress = Math.min(1, elapsed / 1.1);
+      const easeOut = 1 - Math.pow(1 - assembleProgress, 4);
+
+      // Responsive bounding box for the cake artwork inside the upper canvas container
+      const aspect = 340 / 265;
+      let drawH = h * 0.94;
+      let drawW = drawH * aspect;
+      if (drawW > w * 0.94) {
+        drawW = w * 0.94;
+        drawH = drawW / aspect;
+      }
+      const offsetX = (w - drawW) / 2;
+      const offsetY = (h - drawH) / 2 + (h * 0.03); // Slight downward centering to give candle flames breathing room at top
+
+      // 1. Twinkling 4-point background stars
+      ambientStars.forEach(star => {
+        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(elapsed * star.speed + star.phase));
+        const color = star.isGold ? PALETTE.goldLight : PALETTE.pinkLight;
+        drawFourPointStar(star.x * w, star.y * h, star.size * (0.7 + 0.3 * alpha), color, alpha);
+      });
+
+      // 2. Floating pixel hearts
+      ambientHearts.forEach(heart => {
+        drawPixelHeart(heart.x * w, heart.y * h, heart.s * Math.min(1.15, drawW / 320), elapsed + heart.phase);
+      });
+
+      // 3. Occasional subtle fireworks in upper sky
+      if (Math.random() < 0.022 && fireworks.length < 3) {
+        spawnFirework(w, h * 0.75);
+      }
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        let alive = false;
+        fw.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03;
+          p.alpha -= 0.018;
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillRect(p.x, p.y, 2.2, 2.2);
+          }
+        });
+        ctx.globalAlpha = 1;
+        if (!alive) fireworks.splice(i, 1);
+      }
+
+      // 4. Render Crystal-Pixel Cake Dots
+      const dotRadius = Math.max(1.3, (drawW / 340) * 1.45);
+      for (let i = 0; i < cakePixels.length; i++) {
+        const p = cakePixels[i];
+        const targetX = offsetX + p.rx * drawW;
+        const targetY = offsetY + p.ry * drawH;
+
+        const curX = targetX + p.scatterX * w * (1 - easeOut);
+        const curY = targetY + p.scatterY * h * (1 - easeOut);
+
+        const shimmer = Math.sin(elapsed * p.sparkleRate + p.phase);
+        ctx.fillStyle = shimmer > 0.92 ? '#ffffff' : p.color;
+        ctx.beginPath();
+        ctx.arc(curX, curY, shimmer > 0.92 ? dotRadius * 1.35 : dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 5. Render Glowing Candle Flames (Once assembled)
+      if (easeOut > 0.7) {
+        const flameAlpha = (easeOut - 0.7) / 0.3;
+        candlePositions.forEach((c, idx) => {
+          const fx = offsetX + c.rx * drawW;
+          const fy = offsetY + c.ry * drawH;
+          const flickerX = Math.sin(elapsed * 14 + idx * 2) * 1.5;
+          const flickerH = (13 + Math.sin(elapsed * 18 + idx) * 2.5) * (drawW / 340);
+          const flickerW = 5.8 * (drawW / 340);
+
+          ctx.save();
+          ctx.globalAlpha = flameAlpha;
+          const flameGrad = ctx.createRadialGradient(fx + flickerX, fy - flickerH * 0.4, 1, fx, fy - flickerH * 0.3, flickerH * 1.4);
+          flameGrad.addColorStop(0, '#ffffff');
+          flameGrad.addColorStop(0.35, '#ffe066');
+          flameGrad.addColorStop(0.75, 'rgba(255, 120, 40, 0.55)');
+          flameGrad.addColorStop(1, 'rgba(255, 100, 0, 0)');
+
+          ctx.fillStyle = flameGrad;
+          ctx.beginPath();
+          ctx.arc(fx + flickerX, fy - flickerH * 0.45, flickerH * 1.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Inner bright teardrop core
+          ctx.fillStyle = '#fff9db';
+          ctx.beginPath();
+          ctx.ellipse(fx + flickerX, fy - flickerH * 0.45, flickerW * 0.45, flickerH * 0.65, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      cakeAnimId = requestAnimationFrame(renderCelebrationLoop);
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI CONTROLS & RESPONSIVE RESIZE HANDLERS
+     * ============================================================================
+     */
+    const audioToggleBtn = document.getElementById('audio-toggle-btn');
+    audioToggleBtn.addEventListener('click', () => {
+      const muted = audio.toggleMute();
+      audioToggleBtn.textContent = muted ? '🔇' : '🔊';
+    });
+
+    const replayBtn = document.getElementById('replay-btn');
+    replayBtn.addEventListener('click', () => {
+      audio.stopMelody();
+      if (cakeAnimId) cancelAnimationFrame(cakeAnimId);
+      celebrationStage.classList.add('hidden');
+      celebrationStage.classList.remove('flex');
+      terminalStage.classList.remove('hidden');
+      resizeMatrix();
+      drawMatrix();
+      typeTerminalLogs();
+    });
+
+    const secretModal = document.getElementById('secret-modal');
+    const secretMsgBtn = document.getElementById('secret-msg-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    secretMsgBtn.addEventListener('click', () => {
+      secretModal.classList.remove('hidden');
+      secretModal.classList.add('flex');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      secretModal.classList.add('hidden');
+      secretModal.classList.remove('flex');
+    });
+
+    secretModal.addEventListener('click', (e) => {
+      if (e.target === secretModal) {
+        secretModal.classList.add('hidden');
+        secretModal.classList.remove('flex');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!terminalStage.classList.contains('hidden')) {
+        resizeMatrix();
+      }
+      if (!celebrationStage.classList.contains('hidden')) {
+        resizeCakeCanvas();
+      }
+    });
+
+    // Boot Terminal on load
+    window.onload = () => {
+      typeTerminalLogs();
+    };
+  </script>
+</body>
+</html>A
